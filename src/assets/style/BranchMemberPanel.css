@@ -1,0 +1,91 @@
+.branch-member-panel {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+  padding: 2rem;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.panel-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  color: #1f2937;
+  text-align: center;
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.stats-container.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stat-card {
+  background: #f9fafb;
+  border-left: 5px solid #3b82f6;
+  padding: 1.5rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.stat-card h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #111827;
+}
+
+.stat-card p {
+  margin: 0;
+  color: #6b7280;
+}
+
+.events-section,
+.members-section {
+  margin-top: 2.5rem;
+}
+
+.events-section h3,
+.members-section h3 {
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+.event-list,
+.member-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.event-item,
+.member-list li {
+  background: #f3f4f6;
+  margin-bottom: 0.75rem;
+  padding: 1rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.icon {
+  color: #2563eb;
+  font-size: 1.2rem;
+}
+
+.no-branch {
+  text-align: center;
+  padding: 2rem;
+  color: #9ca3af;
+  font-size: 1.1rem;
+}

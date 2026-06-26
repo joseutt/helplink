@@ -1,0 +1,336 @@
+/* EditProfile.css */
+
+.edit-profile-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #dbeafe 0%, #ffffff 50%, #ede9fe 100%);
+  padding: 2rem 1rem;
+}
+
+.edit-profile-card {
+  max-width: 50rem;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.edit-profile-header {
+  height: 6rem;
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #3b82f6 100%);
+  position: relative;
+}
+
+.edit-header-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.edit-profile-avatar {
+  position: absolute;
+  bottom: -3rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.edit-avatar-circle {
+  width: 6rem;
+  height: 6rem;
+  background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-avatar-icon {
+  font-size: 2.5rem;
+  color: #ffffff;
+}
+
+.edit-profile-content {
+  padding: 4rem 2rem 2rem;
+}
+
+.edit-profile-title-section {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.edit-profile-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.edit-title-icon {
+  font-size: 1.5rem;
+  color: #3b82f6;
+}
+
+.edit-profile-subtitle {
+  color: #6b7280;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.edit-profile-form {
+  background: #f9fafb;
+  border-radius: 1.5rem;
+  padding: 2rem;
+}
+
+.edit-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.edit-form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.edit-form-group-full {
+  grid-column: 1 / -1;
+}
+
+.edit-form-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.edit-label-icon {
+  font-size: 1rem;
+  color: #3b82f6;
+}
+
+.edit-form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: #ffffff;
+}
+
+.edit-form-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.edit-form-input:hover {
+  border-color: #d1d5db;
+}
+
+.edit-form-input-error {
+  border-color: #ef4444;
+}
+
+.edit-form-input-error:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+/* Estilos para campos readOnly - Se ven desactivados */
+.edit-form-input[readonly] {
+  background: #f3f4f6;
+  color: #6b7280;
+  border-color: #d1d5db;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.edit-form-input[readonly]:hover {
+  border-color: #d1d5db;
+}
+
+.edit-form-input[readonly]:focus {
+  border-color: #d1d5db;
+  box-shadow: none;
+}
+
+/* Estilo adicional para los labels de campos readOnly */
+.edit-form-group:has(.edit-form-input[readonly]) .edit-form-label {
+  color: #9ca3af;
+}
+
+.edit-form-group:has(.edit-form-input[readonly]) .edit-label-icon {
+  color: #9ca3af;
+}
+
+.edit-error-message {
+  color: #ef4444;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.edit-form-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.edit-cancel-btn {
+  padding: 0.75rem 1.5rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  color: #6b7280;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.edit-cancel-btn:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+  color: #374151;
+}
+
+.edit-save-btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.edit-save-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.edit-save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-icon {
+  font-size: 1rem;
+}
+
+.edit-btn-spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid transparent;
+  border-top: 2px solid #ffffff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.edit-profile-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  color: #6b7280;
+}
+
+.edit-loading-spinner {
+  width: 3rem;
+  height: 3rem;
+  border: 4px solid #e5e7eb;
+  border-top: 4px solid #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .edit-profile-container {
+    padding: 1rem 0.5rem;
+  }
+
+  .edit-profile-content {
+    padding: 4rem 1rem 1rem;
+  }
+
+  .edit-profile-form {
+    padding: 1.5rem;
+  }
+
+  .edit-form-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .edit-form-group-full {
+    grid-column: 1;
+  }
+
+  .edit-profile-title {
+    font-size: 1.5rem;
+  }
+
+  .edit-form-actions {
+    flex-direction: column;
+  }
+
+  .edit-cancel-btn,
+  .edit-save-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .edit-profile-title {
+    font-size: 1.25rem;
+  }
+
+  .edit-avatar-circle {
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .edit-avatar-icon {
+    font-size: 2rem;
+  }
+
+  .edit-profile-content {
+    padding: 3rem 1rem 1rem;
+  }
+
+  .edit-profile-form {
+    padding: 1rem;
+  }
+}

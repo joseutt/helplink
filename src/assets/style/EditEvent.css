@@ -1,0 +1,587 @@
+/* EditEvent.css */
+
+/* Container principal */
+.edit-event-container {
+    min-height: calc(100vh - 100px);
+    background: linear-gradient(135deg, #f1f5f9 0%, #dbeafe 50%, #e0e7ff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    position: relative;
+}
+
+/* Loading state */
+.edit-event-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(24px);
+    border-radius: 1.5rem;
+    padding: 3rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    color: #4b5563;
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+
+/* Elementos decorativos de fondo */
+.edit-event-background-decorations {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.edit-event-decoration {
+    position: absolute;
+    border-radius: 50%;
+    mix-blend-mode: multiply;
+    filter: blur(64px);
+    opacity: 0.2;
+    animation: edit-event-pulse 4s ease-in-out infinite;
+}
+
+.edit-event-decoration-1 {
+    top: -50%;
+    left: -50%;
+    width: 24rem;
+    height: 24rem;
+    background-color: #2563eb;
+}
+
+.edit-event-decoration-2 {
+    bottom: -50%;
+    right: -50%;
+    width: 24rem;
+    height: 24rem;
+    background-color: #4f46e5;
+}
+
+.edit-event-decoration-3 {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20rem;
+    height: 20rem;
+    background-color: #9333ea;
+}
+
+@keyframes edit-event-pulse {
+    0%, 100% {
+        opacity: 0.2;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* Wrapper del formulario */
+.edit-event-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 32rem;
+}
+
+/* Tarjeta principal */
+.edit-event-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(24px);
+    border-radius: 1.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 2rem;
+    transition: all 0.5s ease;
+}
+
+.edit-event-card:hover {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* Header */
+.edit-event-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.edit-event-avatar-container {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    background: linear-gradient(135deg, #059669, #047857);
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.edit-event-avatar-icon {
+    width: 2rem;
+    height: 2rem;
+    color: white;
+}
+
+.edit-event-title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+}
+
+.edit-event-subtitle {
+    color: #4b5563;
+    font-size: 1rem;
+}
+
+/* Formulario */
+.edit-event-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Grupo de input */
+.edit-event-input-group {
+    position: relative;
+}
+
+.edit-event-input-icon {
+    position: absolute;
+    top: 50%;
+    left: 0.75rem;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.edit-event-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: #6b7280;
+    transition: color 0.3s ease;
+}
+
+.edit-event-input-group:focus-within .edit-event-icon {
+    color: #059669;
+}
+
+/* Inputs */
+.edit-event-form-input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    color: #1f2937;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.edit-event-form-input::placeholder {
+    color: #6b7280;
+}
+
+.edit-event-form-input:focus {
+    outline: none;
+    border-color: transparent;
+    box-shadow: 0 0 0 2px #059669;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.edit-event-form-input:hover {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* Sección de imagen */
+.edit-event-image-section {
+    margin: 1rem 0;
+}
+
+.edit-event-image-title {
+    text-align: center;
+    margin: 0 0 1rem 0;
+    color: #374151;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.edit-event-current-image {
+    text-align: center;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: rgba(249, 250, 251, 0.8);
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+}
+
+.edit-event-current-image img {
+    max-width: 200px;
+    max-height: 150px;
+    border-radius: 0.5rem;
+    object-fit: cover;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 0.5rem;
+}
+
+.edit-event-current-image p {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0;
+}
+
+/* Sección de direcciones */
+.edit-event-address-section {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e0e0e0;
+}
+
+.edit-event-address-title {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #333;
+    font-size: 1.125rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.edit-event-address-title svg {
+    color: #059669;
+}
+
+/* Dirección actual */
+.edit-event-current-address {
+    padding: 1rem;
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    border-radius: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.edit-event-current-address-title {
+    margin: 0 0 0.5rem 0;
+    color: #155724;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.edit-event-current-address-text {
+    margin: 0 0 0.75rem 0;
+    color: #155724;
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+.edit-event-remove-address-btn {
+    padding: 0.5rem 1rem;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.edit-event-remove-address-btn:hover {
+    background: #c82333;
+    transform: translateY(-1px);
+}
+
+/* Búsqueda de direcciones */
+.edit-event-address-search {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.edit-event-search-button {
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #059669, #047857);
+    color: white;
+    border: none;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3);
+}
+
+.edit-event-search-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(5, 150, 105, 0.4);
+}
+
+.edit-event-search-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Resultados de búsqueda */
+.edit-event-search-results {
+    margin-bottom: 1rem;
+}
+
+.edit-event-search-results-title {
+    margin-bottom: 0.5rem;
+    color: #555;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.edit-event-search-results-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 0.75rem;
+    background: white;
+}
+
+.edit-event-search-result-item {
+    padding: 0.75rem;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s ease;
+}
+
+.edit-event-search-result-item:last-child {
+    border-bottom: none;
+}
+
+.edit-event-search-result-item:hover {
+    background-color: #f5f5f5;
+}
+
+.edit-event-search-result-name {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: #333;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.edit-event-search-result-details {
+    color: #666;
+    font-size: 0.75rem;
+}
+
+/* Acciones del formulario */
+.edit-event-form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.edit-event-cancel-button {
+    flex: 1;
+    padding: 0.75rem 1.5rem;
+    background: transparent;
+    color: #6b7280;
+    border: 2px solid #e5e7eb;
+    border-radius: 0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.edit-event-cancel-button:hover {
+    border-color: #6b7280;
+    color: #374151;
+    background: rgba(107, 114, 128, 0.05);
+}
+
+.edit-event-submit-button {
+    flex: 2;
+    background: linear-gradient(135deg, #059669, #047857);
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    transform: scale(1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+}
+
+.edit-event-submit-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #047857, #065f46);
+    transform: scale(1.02);
+    box-shadow: 0 12px 30px rgba(5, 150, 105, 0.3);
+}
+
+.edit-event-submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: scale(1);
+}
+
+/* Mensajes de estado */
+.edit-event-toast-error {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 1rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    animation: edit-event-shake 0.5s ease-in-out;
+    box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.edit-event-toast-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+@keyframes edit-event-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Spinner */
+.spinner {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: edit-event-spin 1s linear infinite;
+}
+
+@keyframes edit-event-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .edit-event-container {
+        padding: 0.5rem;
+    }
+    
+    .edit-event-wrapper {
+        max-width: 100%;
+    }
+    
+    .edit-event-card {
+        padding: 1.5rem;
+    }
+    
+    .edit-event-title {
+        font-size: 1.5rem;
+    }
+    
+    .edit-event-form {
+        gap: 1.25rem;
+    }
+    
+    .edit-event-form-actions {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .edit-event-cancel-button,
+    .edit-event-submit-button {
+        flex: 1;
+    }
+    
+    .edit-event-address-search {
+        gap: 0.5rem;
+    }
+    
+    .edit-event-current-image img {
+        max-width: 150px;
+        max-height: 120px;
+    }
+}
+
+@media (max-width: 480px) {
+    .edit-event-card {
+        padding: 1rem;
+    }
+    
+    .edit-event-title {
+        font-size: 1.375rem;
+    }
+    
+    .edit-event-avatar-container {
+        width: 3rem;
+        height: 3rem;
+    }
+    
+    .edit-event-avatar-icon {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+    
+    .edit-event-form-input {
+        padding: 0.625rem 0.75rem 0.625rem 2.25rem;
+        font-size: 0.875rem;
+    }
+    
+    .edit-event-input-icon {
+        left: 0.625rem;
+    }
+    
+    .edit-event-icon {
+        width: 1rem;
+        height: 1rem;
+    }
+    
+    .edit-event-current-image img {
+        max-width: 120px;
+        max-height: 100px;
+    }
+    
+    .edit-event-search-results-list {
+        max-height: 150px;
+    }
+    
+    .edit-event-search-result-item {
+        padding: 0.5rem;
+    }
+}

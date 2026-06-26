@@ -1,0 +1,144 @@
+.chat-container {
+  display: flex;
+  height: calc(100vh - 84px);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.chat-sidebar {
+  width: 280px;
+  background: #E1F5FE;
+  border-right: 2px solid #B3E5FC;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #B3E5FC;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.chat-item.active, .chat-item:hover {
+  background-color: #81D4FA;
+}
+
+.chat-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #B0BEC5;
+  margin-right: 10px;
+}
+
+.chat-details {
+  flex: 1;
+}
+
+.chat-name {
+  font-weight: bold;
+  color: #0277BD;
+}
+
+.chat-preview {
+  font-size: 0.9em;
+  color: #555;
+}
+
+.chat-date {
+  font-size: 0.8em;
+  color: #777;
+}
+
+.chat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: #29B6F6;
+  color: white;
+  border-bottom: 2px solid #81D4FA;
+}
+
+.chat-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chat-options {
+  font-size: 1.5em;
+  cursor: pointer;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 20px;
+  background: #F1F8E9;
+  overflow-y: auto;
+}
+
+.chat-message {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.chat-message.left {
+  align-items: flex-start;
+}
+
+.chat-message.right {
+  align-items: flex-end;
+}
+
+.bubble {
+  max-width: 60%;
+  padding: 10px 15px;
+  border-radius: 10px;
+  background-color: #4CAF50;
+  color: white;
+}
+
+.chat-message.right .bubble {
+  background-color: #66BB6A;
+}
+
+.hora {
+  font-size: 0.7em;
+  color: #555;
+  margin-top: 4px;
+}
+
+.chat-input {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  border-top: 2px solid #B3E5FC;
+  background: #ffffff;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 25px;
+  border: 1px solid #B3E5FC;
+  outline: none;
+  font-size: 1em;
+  background: #E1F5FE;
+}
+
+.chat-input button {
+  background: none;
+  border: none;
+  margin-left: 10px;
+  cursor: pointer;
+}

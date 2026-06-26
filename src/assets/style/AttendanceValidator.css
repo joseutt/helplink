@@ -1,0 +1,443 @@
+/* === ATTENDANCE VALIDATOR STYLES === */
+
+.validator-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, #f1f5f9 0%, #dbeafe 50%, #e0e7ff 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Elementos decorativos de fondo */
+.validator-bg-decoration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.validator-floating-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.2;
+  animation: validator-float 12s ease-in-out infinite;
+}
+
+.validator-shape-1 {
+  width: 300px;
+  height: 300px;
+  background: linear-gradient(45deg, #2563eb, #3b82f6);
+  top: 15%;
+  left: 75%;
+  animation-delay: 0s;
+}
+
+.validator-shape-2 {
+  width: 250px;
+  height: 250px;
+  background: linear-gradient(45deg, #9333ea, #a855f7);
+  top: 65%;
+  left: 5%;
+  animation-delay: 4s;
+}
+
+.validator-shape-3 {
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(45deg, #4f46e5, #6366f1);
+  top: 35%;
+  left: 45%;
+  animation-delay: 8s;
+}
+
+@keyframes validator-float {
+  0%, 100% { 
+    transform: translateY(0px) scale(1); 
+  }
+  50% { 
+    transform: translateY(-30px) scale(1.1); 
+  }
+}
+
+/* Container principal */
+.validation-container {
+  position: relative;
+  z-index: 10;
+  animation: validator-slide-up 0.6s ease-out;
+}
+
+@keyframes validator-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card de validación */
+.validation-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 48px 40px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  max-width: 500px;
+  width: 100%;
+}
+
+/* Contenedor de iconos */
+.icon-container {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  font-size: 32px;
+}
+
+.loading-icon {
+  background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+  color: #64748b;
+}
+
+.success-icon {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  animation: validator-success-pulse 2s ease-in-out infinite;
+}
+
+.error-icon {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+}
+
+.expired-icon {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+}
+
+@keyframes validator-success-pulse {
+  0%, 100% { 
+    transform: scale(1); 
+  }
+  50% { 
+    transform: scale(1.05); 
+  }
+}
+
+/* Spinner */
+.spinner-icon {
+  animation: validator-spin 1s linear infinite;
+}
+
+@keyframes validator-spin {
+  from { 
+    transform: rotate(0deg); 
+  }
+  to { 
+    transform: rotate(360deg); 
+  }
+}
+
+/* Títulos y texto */
+.validation-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #1e293b;
+}
+
+.validation-message {
+  font-size: 16px;
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.validation-submessage {
+  font-size: 14px;
+  color: #94a3b8;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+/* Mensajes específicos por estado */
+.success-message {
+  color: #059669;
+  font-weight: 600;
+}
+
+.error-message {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.expired-message {
+  color: #d97706;
+  font-weight: 600;
+}
+
+/* Detalles del evento */
+.event-details {
+  background: rgba(37, 99, 235, 0.05);
+  border-radius: 16px;
+  padding: 20px;
+  margin: 24px 0;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 16px;
+  color: #2563eb;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.detail-item:last-child {
+  margin-bottom: 0;
+}
+
+.detail-text {
+  font-size: 16px;
+  color: #2563eb;
+}
+
+/* Countdown */
+.countdown-container {
+  background: rgba(16, 185, 129, 0.05);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 24px 0;
+}
+
+.countdown-text {
+  font-size: 14px;
+  color: #059669;
+  margin-bottom: 8px;
+}
+
+.countdown-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(16, 185, 129, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.countdown-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #059669);
+  transition: width 1s linear;
+}
+
+/* Loading bar */
+.loading-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(100, 116, 139, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 16px;
+}
+
+.loading-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #64748b, #475569);
+  animation: validator-loading-progress 2s ease-in-out infinite;
+}
+
+@keyframes validator-loading-progress {
+  0% { 
+    width: 0%; 
+  }
+  50% { 
+    width: 60%; 
+  }
+  100% { 
+    width: 100%; 
+  }
+}
+
+/* Botones */
+.action-btn {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+  margin: 0 8px;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+}
+
+.action-btn:active {
+  transform: translateY(0);
+}
+
+/* Botones específicos */
+.redirect-btn {
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.redirect-btn:hover {
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+}
+
+.retry-btn {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+
+.home-btn {
+  background: linear-gradient(135deg, #64748b, #475569);
+  box-shadow: 0 4px 15px rgba(100, 116, 139, 0.3);
+}
+
+.home-btn:hover {
+  box-shadow: 0 8px 25px rgba(100, 116, 139, 0.4);
+}
+
+.events-btn {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+}
+
+.events-btn:hover {
+  box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+}
+
+/* Contenedor de acciones de error */
+.error-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Estados específicos de container */
+.validation-loading .validation-card {
+  border-left: 4px solid #64748b;
+}
+
+.validation-success .validation-card {
+  border-left: 4px solid #10b981;
+}
+
+.validation-error .validation-card {
+  border-left: 4px solid #ef4444;
+}
+
+.validation-expired .validation-card {
+  border-left: 4px solid #f59e0b;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .validator-wrapper {
+    padding: 16px;
+  }
+
+  .validation-card {
+    padding: 32px 24px;
+  }
+
+  .validation-title {
+    font-size: 28px;
+  }
+
+  .validation-message {
+    font-size: 14px;
+  }
+
+  .icon-container {
+    width: 64px;
+    height: 64px;
+    font-size: 28px;
+  }
+
+  .action-btn {
+    width: 100%;
+    max-width: 280px;
+    margin: 8px 0;
+  }
+
+  .error-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .detail-item {
+    font-size: 14px;
+  }
+
+  .validator-floating-shape {
+    width: 150px !important;
+    height: 150px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .validation-card {
+    padding: 24px 20px;
+  }
+
+  .validation-title {
+    font-size: 24px;
+  }
+
+  .validation-message {
+    font-size: 13px;
+  }
+
+  .icon-container {
+    width: 56px;
+    height: 56px;
+    font-size: 24px;
+  }
+
+  .action-btn {
+    padding: 12px 24px;
+    font-size: 14px;
+  }
+
+  .event-details {
+    padding: 16px;
+  }
+
+  .countdown-container {
+    padding: 12px;
+  }
+
+  .validator-floating-shape {
+    width: 100px !important;
+    height: 100px !important;
+  }
+}
